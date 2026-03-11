@@ -47,4 +47,26 @@ public class Controller {
         model.addAttribute("student", service.getById(id));
         return "edit_student";
     }
+
+    @PostMapping("/students/edit/{id}")
+    public String updateStudent(@PathVariable int id, @ModelAttribute("student") Student student){
+
+    Student existingStudent = service.getById(id);
+
+    existingStudent.setFirstName(student.getFirstName());
+    existingStudent.setLastName(student.getLastName());
+    existingStudent.setEmail(student.getEmail());
+
+    service.saveStudent(existingStudent);
+
+    return "redirect:/students";
+    }
+
+    @GetMapping("/students/{id}")
+    public String deleteById(@PathVariable int id){
+
+        service.deleteById(id);
+
+        return "redirect:/students";
+    }
 }

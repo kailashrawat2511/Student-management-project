@@ -29,4 +29,9 @@ public class ServiceImpl implements StudentService {
         return studentRepository.findById(id).get();
     }
 
+    @Override
+    public void deleteById(int id) {
+        studentRepository.deleteById(id);
+    }
+
 }
